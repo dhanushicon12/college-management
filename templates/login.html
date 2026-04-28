@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+
+<style>
+    *{
+        box-sizing:border-box;
+        font-family: "Poppins", sans-serif;
+    }
+
+    body{
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        transition:0.4s;
+    }
+
+    body.dark{
+        background: linear-gradient(135deg, #141e30, #243b55);
+    }
+
+    .card{
+        width:360px;
+        background: rgba(255,255,255,0.15);
+        backdrop-filter: blur(12px);
+        padding:30px;
+        border-radius:18px;
+        box-shadow:0 25px 50px rgba(0,0,0,0.3);
+        text-align:center;
+        color:white;
+        animation:fadeIn 0.8s ease;
+    }
+
+    body.dark .card{
+        background: rgba(0,0,0,0.4);
+    }
+
+    h2{
+        margin-bottom:20px;
+    }
+
+    input{
+        width:100%;
+        padding:12px;
+        margin:10px 0;
+        border-radius:10px;
+        border:none;
+        outline:none;
+        font-size:14px;
+    }
+
+    .password-box{
+        position:relative;
+    }
+
+    .toggle-pass{
+        position:absolute;
+        right:12px;
+        top:50%;
+        transform:translateY(-50%);
+        cursor:pointer;
+        font-size:13px;
+        color:#333;
+    }
+
+    body.dark .toggle-pass{
+        color:white;
+    }
+
+    button{
+        width:100%;
+        padding:12px;
+        margin-top:15px;
+        background:#00c6ff;
+        background: linear-gradient(90deg,#00c6ff,#0072ff);
+        color:white;
+        border:none;
+        border-radius:10px;
+        font-size:15px;
+        cursor:pointer;
+        transition:0.3s;
+    }
+
+    button:hover{
+        transform:translateY(-2px);
+        opacity:0.9;
+    }
+
+    p{
+        margin-top:15px;
+        font-size:14px;
+    }
+
+    a{
+        color:#00eaff;
+        text-decoration:none;
+        font-weight:500;
+    }
+
+    .toggle-theme{
+        margin-top:15px;
+        cursor:pointer;
+        font-size:13px;
+        opacity:0.9;
+    }
+
+    @keyframes fadeIn{
+        from{opacity:0; transform:translateY(20px);}
+        to{opacity:1; transform:translateY(0);}
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Welcome Back 👋</h2>
+
+    <form method="post">
+        <input name="username" placeholder="Username" required>
+
+        <div class="password-box">
+            <input type="password" name="password" id="password" placeholder="Password" required>
+            <span class="toggle-pass" onclick="togglePassword()">👁</span>
+        </div>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p>New user? <a href="/register">Create account</a></p>
+
+    <div class="toggle-theme" onclick="toggleTheme()">🌗 Toggle Dark Mode</div>
+</div>
+
+<script>
+    function togglePassword(){
+        const pass = document.getElementById("password");
+        pass.type = pass.type === "password" ? "text" : "password";
+    }
+
+    function toggleTheme(){
+        document.body.classList.toggle("dark");
+    }
+</script>
+
+</body>
+</html>
